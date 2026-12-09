@@ -540,12 +540,12 @@ export function WhatsAppConfig() {
   );
 
   return (
-    <section className="animate-in fade-in-50 duration-200">
+    <section className="@container animate-in fade-in-50 duration-200">
       <SettingsPanelHead
         title={t("title")}
         description={t("description")}
       />
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 @min-[52rem]:grid-cols-[minmax(0,1fr)_minmax(16rem,0.62fr)]">
       {/* Main config form */}
       <div className="space-y-6">
         {/* Corrupted-token reset banner */}
@@ -747,10 +747,11 @@ export function WhatsAppConfig() {
               {t('apiCredentialsDesc')}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="grid gap-5 @min-[42rem]:grid-cols-2">
             <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('phoneNumberId')}</Label>
+              <Label htmlFor="wa-phone-number" className="text-muted-foreground">{t('phoneNumberId')}</Label>
               <Input
+                id="wa-phone-number"
                 placeholder={t('phoneNumberIdPlaceholder')}
                 value={phoneNumberId}
                 onChange={(e) => setPhoneNumberId(e.target.value)}
@@ -759,8 +760,9 @@ export function WhatsAppConfig() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('wabaId')}</Label>
+              <Label htmlFor="wa-business-account" className="text-muted-foreground">{t('wabaId')}</Label>
               <Input
+                id="wa-business-account"
                 placeholder={t('wabaIdPlaceholder')}
                 value={wabaId}
                 onChange={(e) => setWabaId(e.target.value)}
@@ -768,10 +770,11 @@ export function WhatsAppConfig() {
               />
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('accessToken')}</Label>
+            <div className="space-y-2 @min-[42rem]:col-span-2">
+              <Label htmlFor="wa-access-token" className="text-muted-foreground">{t('accessToken')}</Label>
               <div className="relative">
                 <Input
+                  id="wa-access-token"
                   type={showToken ? 'text' : 'password'}
                   placeholder={t('accessTokenPlaceholder')}
                   value={accessToken}
@@ -802,9 +805,10 @@ export function WhatsAppConfig() {
               )}
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('webhookVerifyToken')}</Label>
+            <div className="space-y-2 @min-[42rem]:col-span-2">
+              <Label htmlFor="wa-verify-token" className="text-muted-foreground">{t('webhookVerifyToken')}</Label>
               <Input
+                id="wa-verify-token"
                 placeholder={t('webhookVerifyTokenPlaceholder')}
                 value={verifyToken}
                 onChange={(e) => {
@@ -826,12 +830,13 @@ export function WhatsAppConfig() {
               </p>
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-muted-foreground">
+            <div className="space-y-2 @min-[42rem]:col-span-2">
+              <Label htmlFor="wa-pin" className="text-muted-foreground">
                 {t('twoStepPin')}
                 <span className="ml-1 text-muted-foreground">{t('optional')}</span>
               </Label>
               <Input
+                id="wa-pin"
                 type="text"
                 inputMode="numeric"
                 maxLength={6}
@@ -859,9 +864,10 @@ export function WhatsAppConfig() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              <Label className="text-muted-foreground">{t('webhookUrl')}</Label>
+              <Label htmlFor="wa-callback" className="text-muted-foreground">{t('webhookUrl')}</Label>
               <div className="flex gap-2">
                 <Input
+                  id="wa-callback"
                   readOnly
                   value={webhookUrl}
                   className="bg-muted border-border text-muted-foreground font-mono text-sm"

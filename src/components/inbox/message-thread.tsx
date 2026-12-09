@@ -38,7 +38,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { MessageBubble } from "./message-bubble";
 import { MessageActions } from "./message-actions";
 import { MediaLightbox } from "./media-lightbox";
@@ -867,16 +866,25 @@ export function MessageThread({
   // pattern under the user's eye.
   if (!conversation || !contact) {
     return (
-      <div className={cn("flex flex-1 flex-col items-center justify-center", DOODLE_BG_CLASSES)}>
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-          <MessageSquare className="h-8 w-8 text-muted-foreground" />
+      <div className={cn("flex flex-1 flex-col items-center justify-center p-6 text-center", DOODLE_BG_CLASSES)}>
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary/20 via-primary/10 to-primary/5 text-primary border border-primary/25 shadow-lg shadow-primary/10 mb-4 animate-in zoom-in-75 duration-300">
+          <MessageSquare className="h-10 w-10 text-primary" />
+          <span className="absolute -top-1 -right-1 flex h-4 w-4">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex h-4 w-4 rounded-full border-2 border-card bg-emerald-500" />
+          </span>
         </div>
-        <h3 className="mt-4 text-sm font-medium text-muted-foreground">
+        <h3 className="text-base font-bold text-foreground tracking-tight">
           {t("selectConversation")}
         </h3>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1.5 max-w-sm text-xs text-muted-foreground leading-relaxed">
           {t("selectConversationHint")}
         </p>
+        <div className="mt-6 flex items-center gap-2 rounded-full border border-border/60 bg-card/75 backdrop-blur-md px-4 py-1.5 text-xs text-muted-foreground shadow-2xs">
+          <span className="font-semibold text-foreground">WhatsApp CRM</span>
+          <span>•</span>
+          <span className="text-emerald-500 font-medium">Ready for real-time messaging</span>
+        </div>
       </div>
     );
   }
@@ -904,7 +912,7 @@ export function MessageThread({
     <div className={cn("flex min-w-0 flex-1 flex-col", DOODLE_BG_CLASSES)}>
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-3 sm:px-4">
+      <div className="flex items-center justify-between gap-2 border-b border-border/80 bg-card/95 backdrop-blur-md px-3 py-2.5 sm:px-4 shadow-2xs">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
@@ -913,17 +921,18 @@ export function MessageThread({
               type="button"
               onClick={onBack}
               aria-label={t("backToConversations")}
-              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
           )}
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+          <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 via-primary/10 to-primary/5 text-sm font-bold text-primary border border-primary/20 shadow-2xs">
             {displayName.charAt(0).toUpperCase()}
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
-            <p className="truncate text-xs text-muted-foreground">
+            <h2 className="truncate text-sm font-bold text-foreground">{displayName}</h2>
+            <p className="truncate text-xs text-muted-foreground font-mono">
               {contactHandle(contact)}
             </p>
           </div>
@@ -932,8 +941,10 @@ export function MessageThread({
           <Badge
             variant="outline"
             className={cn(
-              "ml-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ml-2",
-              sessionInfo.expired ? "text-red-400" : "text-primary"
+              "ml-1 hidden gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide sm:inline-flex sm:ml-2 shadow-2xs",
+              sessionInfo.expired
+                ? "border-red-500/40 bg-red-500/10 text-red-400"
+                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-500"
             )}
           >
             <Clock className="h-3 w-3" />
@@ -957,8 +968,8 @@ export function MessageThread({
               title={contactPanelOpen ? t("hideContact") : t("showContact")}
               aria-pressed={contactPanelOpen}
               className={cn(
-                "hidden h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground lg:inline-flex",
-                contactPanelOpen ? "text-primary" : "text-muted-foreground",
+                "hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 bg-background/50 transition-all hover:bg-muted hover:text-foreground lg:inline-flex shadow-2xs",
+                contactPanelOpen ? "text-primary border-primary/30" : "text-muted-foreground",
               )}
             >
               {contactPanelOpen ? (
@@ -969,11 +980,7 @@ export function MessageThread({
             </button>
           )}
 
-          {/* Manual refresh — forces a refetch of the messages + the
-              conversation list (the parent bumps its resyncToken). Useful
-              when realtime missed an event or the agent just wants to be
-              sure nothing's stale. Only rendered when the parent wires
-              up `onRefresh`. */}
+          {/* Manual refresh */}
           {onRefresh && (
             <button
               type="button"
@@ -982,7 +989,7 @@ export function MessageThread({
               aria-label={t("refreshConversation")}
               title={t("refresh")}
               className={cn(
-                "inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60",
+                "inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border/50 bg-background/50 text-muted-foreground transition-all hover:bg-muted hover:text-foreground disabled:opacity-60 shadow-2xs",
               )}
             >
               <RefreshCw
@@ -994,7 +1001,7 @@ export function MessageThread({
           {/* Status dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex items-center justify-center h-8 gap-1.5 px-2.5 text-xs font-semibold rounded-lg border border-border/60 bg-background/60 hover:bg-muted shadow-2xs transition-all",
                   currentStatus?.color ?? "text-muted-foreground"
                 )}>
                 {currentStatus ? t(`status${currentStatus.label}`) : t("status")}
@@ -1020,11 +1027,11 @@ export function MessageThread({
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                assignedAgentId ? "text-primary" : "text-muted-foreground"
+                "inline-flex items-center justify-center h-8 gap-1.5 px-2.5 text-xs font-semibold rounded-lg border border-border/60 bg-background/60 hover:bg-muted shadow-2xs transition-all",
+                assignedAgentId ? "text-primary border-primary/30" : "text-muted-foreground"
               )}
             >
-              <UserPlus className="h-3 w-3" />
+              <UserPlus className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{assignLabel}</span>
               <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
@@ -1084,7 +1091,7 @@ export function MessageThread({
       </div>
 
       {/* Messages Area */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4">
+      <div ref={scrollRef} className="crm-thread flex-1 overflow-y-auto px-4 py-4">
         {loading ? (
           <div className="flex items-center justify-center py-12">
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
@@ -1101,8 +1108,8 @@ export function MessageThread({
             {messageGroups.map((group) => (
               <div key={group.date}>
                 {/* Date separator */}
-                <div className="mb-4 flex items-center justify-center">
-                  <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-medium text-muted-foreground">
+                <div className="mb-4 flex items-center justify-center sticky top-2 z-10">
+                  <span className="rounded-full border border-border/80 bg-card/85 backdrop-blur-md px-3.5 py-1 text-[11px] font-semibold text-muted-foreground shadow-2xs">
                     {formatDateSeparator(group.date, t)}
                   </span>
                 </div>

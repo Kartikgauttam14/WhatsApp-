@@ -35,12 +35,12 @@ export function QuickActions() {
           <Link
             key={a.href}
             href={a.href}
-            className="group flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-border hover:bg-muted/60"
+            className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-gradient-to-b from-card to-card-2/60 px-4 py-3 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-muted/60 hover:shadow-md active:scale-98"
           >
-            <div className={`flex h-9 w-9 items-center justify-center rounded-lg bg-muted ${a.tint}`}>
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted/80 border border-border/50 shadow-2xs transition-transform duration-200 group-hover:scale-110 ${a.tint}`}>
               <Icon className="h-4 w-4" />
             </div>
-            <span className="text-sm font-medium text-foreground">{t(a.labelKey as string)}</span>
+            <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{t(a.labelKey as string)}</span>
           </Link>
         )
       })}

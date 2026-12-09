@@ -87,13 +87,13 @@ export default function FloralCampaignPage() {
   const audience = preview.audience
   return <div className="mx-auto max-w-5xl space-y-6">
     <Link href="/broadcasts" className="text-sm text-muted-foreground hover:text-foreground">← Broadcasts</Link>
-    <header>
+    <header className="crm-page-intro">
       <h1 className="text-2xl font-bold">Floral fragrance campaigns</h1>
       <p className="mt-2 text-sm text-muted-foreground">Upload a CSV or paste numbers. Each unique number receives the approved three-card floral template once per campaign.</p>
       <p className="mt-1 text-sm text-muted-foreground">Maximum one send every 60 seconds across your floral campaigns. Background sending continues with the browser closed.</p>
     </header>
     {error && <p role="alert" className="rounded-lg border border-amber-500/30 p-3 text-sm text-amber-500">{error}</p>}
-    <section className="space-y-4 rounded-xl border border-border p-5">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5">
       <div className="space-y-2"><Label htmlFor="campaign-name">Campaign name</Label><Input id="campaign-name" value={name} maxLength={120} onChange={e => setName(e.target.value)} disabled={busy || submitted} /></div>
       <div className="space-y-2"><Label htmlFor="recipient-csv">Upload CSV</Label><Input id="recipient-csv" type="file" accept=".csv,text/csv" onChange={e => void upload(e.target.files?.[0])} disabled={busy || submitted} />
         <p className="text-xs text-muted-foreground">CSV columns: phone, name (optional). Up to 1,000 unique numbers, with + and country code.</p>
